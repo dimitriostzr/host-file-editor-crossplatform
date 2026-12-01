@@ -146,12 +146,17 @@ activity is the ping, traceroute and lookup tools, and only when you run them.
 
 ## Install
 
-**Ready-made downloads are no longer offered**, and thank you to everyone who used them. They weren't code-signed, so there was no reliable way for you to confirm that a download really came from this project, and as this is a personal project, I can't promise to rebuild them every time a dependency receives a security fix. Building from source is the safer route: you run exactly the code you can read here, always with the latest fixes. Sorry for the extra step, and thank you for understanding.
+Download the build for your system from the
+[latest release](https://github.com/dimitriostzr/host-file-editor-crossplatform/releases/latest):
+a `.dmg` for macOS, an `.exe` installer for Windows, an `.AppImage` or `.deb` for Linux, each for
+both Intel/AMD and ARM.
 
-If you installed version 0.1.0, please consider building it again from source to pick up the latest
-fixes.
+The builds are not code-signed, so the first launch shows a warning:
 
-On Linux, writing the hosts file uses `pkexec`, which needs polkit (most desktops have it).
+- **macOS:** open the app once, then go to System Settings → Privacy & Security and click
+  **Open Anyway**.
+- **Windows:** in the SmartScreen dialog, click **More info** → **Run anyway**.
+- **Linux:** writing the hosts file uses `pkexec`, which needs polkit (most desktops have it).
 
 ### From source
 
@@ -195,8 +200,11 @@ npm run demo         # walk through the engine in the terminal, no window
 npm run dist         # package an installer for this platform into release/
 ```
 
-`npm run dist` builds an installer for the platform you're on: building for macOS needs a Mac,
-and Windows installers are best built on Windows.
+To publish a release, build on each platform with `npm run dist` and attach the files to a
+GitHub release with `gh release upload`. Building on macOS needs a Mac, and Windows installers
+are best built on Windows. Alternatively, `gh workflow run release -f tag=v<version>` builds all
+three in GitHub Actions and attaches them to a draft release. See
+`.github/workflows/release.yml`.
 
 The core engine in `src/core/` has no Electron dependency and is tested against real-world
 hosts files, including CRLF and Windows fixtures, with a byte-identical round-trip guarantee.
